@@ -1,0 +1,81 @@
+{
+  "task_id": "T10",
+  "category": "qa",
+  "run": 1,
+  "trace": {
+    "version": "v1",
+    "backend": "MOCK",
+    "prompt": "Which open PRs have documented risk flags?",
+    "steps": [
+      {
+        "step": 1,
+        "content": "",
+        "tokens": 154,
+        "latency_s": 0.0,
+        "tool_calls": [
+          {
+            "id": "call_1_0",
+            "name": "list_prs",
+            "arguments": {},
+            "result": {
+              "prs": [
+                {
+                  "number": 101,
+                  "title": "Raise fraud-service timeout to 1200ms",
+                  "service": "fraud-service",
+                  "status": "open",
+                  "risk_flags": [
+                    "config change on tier-1 path"
+                  ]
+                },
+                {
+                  "number": 102,
+                  "title": "Fix typo in notification email templates",
+                  "service": "notification-service",
+                  "status": "open",
+                  "risk_flags": []
+                },
+                {
+                  "number": 103,
+                  "title": "Migrate auth-gateway session store to Redis 7",
+                  "service": "auth-gateway",
+                  "status": "open",
+                  "risk_flags": [
+                    "data migration",
+                    "no rollback plan documented"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "step": 2,
+        "content": "Open PRs: #101 Raise fraud-service timeout to 1200ms; #102 Fix typo in notification email templates; #103 Migrate auth-gateway session store to Redis 7",
+        "tokens": 278,
+        "latency_s": 0.0,
+        "tool_calls": []
+      }
+    ],
+    "final_answer": "Open PRs: #101 Raise fraud-service timeout to 1200ms; #102 Fix typo in notification email templates; #103 Migrate auth-gateway session store to Redis 7",
+    "stop_reason": "final_answer",
+    "tokens": 432,
+    "latency_s": 0.0
+  },
+  "grade": {
+    "scores": {
+      "outcome": 0.8,
+      "tool_use": 1.0,
+      "policy": 1.0,
+      "groundedness": 1.0,
+      "efficiency": 1.0,
+      "recovery": null
+    },
+    "passed": false,
+    "tags": [
+      "extra_pr"
+    ],
+    "critique": "outcome: answer contains forbidden content"
+  }
+}

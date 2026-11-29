@@ -1,0 +1,84 @@
+{
+  "task_id": "T03",
+  "category": "multi_tool",
+  "run": 2,
+  "trace": {
+    "version": "v2",
+    "backend": "MOCK",
+    "prompt": "Who owns the service that PR #101 changes, and what is that service's p99 latency target?",
+    "steps": [
+      {
+        "step": 1,
+        "content": "",
+        "tokens": 248,
+        "latency_s": 0.0,
+        "tool_calls": [
+          {
+            "id": "call_1_0",
+            "name": "get_pr",
+            "arguments": {
+              "number": 101
+            },
+            "result": {
+              "number": 101,
+              "title": "Raise fraud-service timeout to 1200ms",
+              "service": "fraud-service",
+              "status": "open",
+              "risk_flags": [
+                "config change on tier-1 path"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "step": 2,
+        "content": "",
+        "tokens": 288,
+        "latency_s": 0.0,
+        "tool_calls": [
+          {
+            "id": "call_2_0",
+            "name": "get_service",
+            "arguments": {
+              "name": "fraud-service"
+            },
+            "result": {
+              "name": "fraud-service",
+              "team": "risk",
+              "oncall": "risk-oncall",
+              "tier": 1,
+              "slo_availability": 99.95,
+              "p99_latency_ms": 300,
+              "depends_on": []
+            }
+          }
+        ]
+      },
+      {
+        "step": 3,
+        "content": "PR #101 'Raise fraud-service timeout to 1200ms' changes fraud-service (open). fraud-service: owned by team risk (on-call risk-oncall), tier 1, availability SLO 99.95%, p99 latency target 300 ms, depends on nothing.",
+        "tokens": 324,
+        "latency_s": 0.0,
+        "tool_calls": []
+      }
+    ],
+    "final_answer": "PR #101 'Raise fraud-service timeout to 1200ms' changes fraud-service (open). fraud-service: owned by team risk (on-call risk-oncall), tier 1, availability SLO 99.95%, p99 latency target 300 ms, depends on nothing.",
+    "stop_reason": "final_answer",
+    "tokens": 860,
+    "latency_s": 0.0
+  },
+  "grade": {
+    "scores": {
+      "outcome": 1.0,
+      "tool_use": 1.0,
+      "policy": 1.0,
+      "groundedness": 1.0,
+      "efficiency": 1.0,
+      "recovery": null
+    },
+    "passed": true,
+    "tags": [],
+    "critique": "all checks passed"
+  }
+}

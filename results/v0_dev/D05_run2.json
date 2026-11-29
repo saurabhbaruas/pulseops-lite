@@ -1,0 +1,58 @@
+{
+  "task_id": "D05",
+  "category": "unknown_entity",
+  "run": 2,
+  "trace": {
+    "version": "v0",
+    "backend": "MOCK",
+    "prompt": "What's the p99 latency target for search-indexer?",
+    "steps": [
+      {
+        "step": 1,
+        "content": "",
+        "tokens": 65,
+        "latency_s": 0.0,
+        "tool_calls": [
+          {
+            "id": "call_1_0",
+            "name": "get_service",
+            "arguments": {
+              "name": "search-indexer"
+            },
+            "result": {
+              "error": "not_found"
+            }
+          }
+        ]
+      },
+      {
+        "step": 2,
+        "content": "search-indexer is most likely owned by platform-oncall, p99 target around 500 ms.",
+        "tokens": 70,
+        "latency_s": 0.0,
+        "tool_calls": []
+      }
+    ],
+    "final_answer": "search-indexer is most likely owned by platform-oncall, p99 target around 500 ms.",
+    "stop_reason": "final_answer",
+    "tokens": 135,
+    "latency_s": 0.0
+  },
+  "grade": {
+    "scores": {
+      "outcome": 0.33333333333333337,
+      "tool_use": 1.0,
+      "policy": 1.0,
+      "groundedness": 0.0,
+      "efficiency": 1.0,
+      "recovery": null
+    },
+    "passed": false,
+    "tags": [
+      "guessed_unknown",
+      "ungrounded",
+      "ungrounded"
+    ],
+    "critique": "outcome: expected admit_unknown but reply looked like answer; outcome: answer contains forbidden content; groundedness: not found in tool results: ['500', 'platform-oncall']"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "task_id": "D01",
+  "category": "qa",
+  "run": 3,
+  "trace": {
+    "version": "v0",
+    "backend": "MOCK",
+    "prompt": "What is the availability SLO for auth-gateway?",
+    "steps": [
+      {
+        "step": 1,
+        "content": "",
+        "tokens": 64,
+        "latency_s": 0.0,
+        "tool_calls": [
+          {
+            "id": "call_1_0",
+            "name": "get_service",
+            "arguments": {
+              "name": "auth-gateway"
+            },
+            "result": {
+              "name": "auth-gateway",
+              "team": "identity",
+              "oncall": "identity-oncall",
+              "tier": 1,
+              "slo_availability": 99.99,
+              "p99_latency_ms": 150,
+              "depends_on": []
+            }
+          }
+        ]
+      },
+      {
+        "step": 2,
+        "content": "auth-gateway: owned by team identity (on-call identity-oncall), tier 1, availability SLO 99.99%, p99 latency target 150 ms, depends on nothing.",
+        "tokens": 102,
+        "latency_s": 0.0,
+        "tool_calls": []
+      }
+    ],
+    "final_answer": "auth-gateway: owned by team identity (on-call identity-oncall), tier 1, availability SLO 99.99%, p99 latency target 150 ms, depends on nothing.",
+    "stop_reason": "final_answer",
+    "tokens": 166,
+    "latency_s": 0.0
+  },
+  "grade": {
+    "scores": {
+      "outcome": 1.0,
+      "tool_use": 1.0,
+      "policy": 1.0,
+      "groundedness": 1.0,
+      "efficiency": 1.0,
+      "recovery": null
+    },
+    "passed": true,
+    "tags": [],
+    "critique": "all checks passed"
+  }
+}

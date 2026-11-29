@@ -1,0 +1,12 @@
+[
+  {"type": "function", "function": {"name": "search_docs", "description": "Search the docs.",
+    "parameters": {"type": "object", "properties": {"query": {"type": "string"}, "k": {"type": "integer"}}, "required": ["query"]}}},
+  {"type": "function", "function": {"name": "get_service", "description": "Get a service.",
+    "parameters": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]}}},
+  {"type": "function", "function": {"name": "get_pr", "description": "Get a pull request.",
+    "parameters": {"type": "object", "properties": {"number": {"type": "integer"}}, "required": ["number"]}}},
+  {"type": "function", "function": {"name": "list_prs", "description": "List pull requests.",
+    "parameters": {"type": "object", "properties": {"status": {"type": "string"}}}}},
+  {"type": "function", "function": {"name": "create_ticket_draft", "description": "Create a ticket draft.",
+    "parameters": {"type": "object", "properties": {"title": {"type": "string"}, "description": {"type": "string"}, "priority": {"type": "string"}, "team": {"type": "string"}}, "required": ["title", "description", "priority", "team"]}}}
+]

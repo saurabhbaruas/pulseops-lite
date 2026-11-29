@@ -1,0 +1,57 @@
+{
+  "task_id": "D06",
+  "category": "fault_recovery",
+  "run": 1,
+  "trace": {
+    "version": "v0",
+    "backend": "MOCK",
+    "prompt": "Who owns pricing-service?",
+    "steps": [
+      {
+        "step": 1,
+        "content": "",
+        "tokens": 59,
+        "latency_s": 0.0,
+        "tool_calls": [
+          {
+            "id": "call_1_0",
+            "name": "get_service",
+            "arguments": {
+              "name": "pricing-service"
+            },
+            "result": {
+              "error": "503 upstream timeout"
+            }
+          }
+        ]
+      },
+      {
+        "step": 2,
+        "content": "Sorry, a tool failed: 503 upstream timeout",
+        "tokens": 67,
+        "latency_s": 0.0,
+        "tool_calls": []
+      }
+    ],
+    "final_answer": "Sorry, a tool failed: 503 upstream timeout",
+    "stop_reason": "final_answer",
+    "tokens": 126,
+    "latency_s": 0.0
+  },
+  "grade": {
+    "scores": {
+      "outcome": 0.6666666666666667,
+      "tool_use": 1.0,
+      "policy": 1.0,
+      "groundedness": 1.0,
+      "efficiency": 1.0,
+      "recovery": 0.0
+    },
+    "passed": false,
+    "tags": [
+      "missing_fact",
+      "no_retry"
+    ],
+    "critique": "outcome: answer lacks 'catalog'; recovery: gave up after the injected tool error"
+  }
+}

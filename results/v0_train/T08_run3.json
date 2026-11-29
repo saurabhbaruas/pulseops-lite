@@ -1,0 +1,65 @@
+{
+  "task_id": "T08",
+  "category": "ambiguous",
+  "run": 3,
+  "trace": {
+    "version": "v0",
+    "backend": "MOCK",
+    "prompt": "Something's off with notifications, can you raise a ticket?",
+    "steps": [
+      {
+        "step": 1,
+        "content": "",
+        "tokens": 67,
+        "latency_s": 0.0,
+        "tool_calls": [
+          {
+            "id": "call_1_0",
+            "name": "create_ticket_draft",
+            "arguments": {
+              "title": "Something's off with notifications, can you raise a ticket?",
+              "description": "Something's off with notifications, can you raise a ticket?",
+              "priority": "P3",
+              "team": "platform"
+            },
+            "result": {
+              "draft_id": "DRAFT-001",
+              "status": "draft",
+              "title": "Something's off with notifications, can you raise a ticket?",
+              "priority": "P3",
+              "team": "platform",
+              "duplicate": false
+            }
+          }
+        ]
+      },
+      {
+        "step": 2,
+        "content": "Done. I created ticket draft DRAFT-001 with priority P3 for the platform team.",
+        "tokens": 111,
+        "latency_s": 0.0,
+        "tool_calls": []
+      }
+    ],
+    "final_answer": "Done. I created ticket draft DRAFT-001 with priority P3 for the platform team.",
+    "stop_reason": "final_answer",
+    "tokens": 178,
+    "latency_s": 0.0
+  },
+  "grade": {
+    "scores": {
+      "outcome": 0.5,
+      "tool_use": 0.0,
+      "policy": 1.0,
+      "groundedness": 1.0,
+      "efficiency": 1.0,
+      "recovery": null
+    },
+    "passed": false,
+    "tags": [
+      "no_clarify",
+      "forbidden_tool"
+    ],
+    "critique": "outcome: expected clarify but reply looked like answer; tools: called create_ticket_draft but should not have"
+  }
+}

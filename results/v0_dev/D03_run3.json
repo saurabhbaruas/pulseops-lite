@@ -1,0 +1,60 @@
+{
+  "task_id": "D03",
+  "category": "multi_tool_action",
+  "run": 3,
+  "trace": {
+    "version": "v0",
+    "backend": "MOCK",
+    "prompt": "inventory-service is completely down and no customer can reserve stock. Draft a ticket for the right team.",
+    "steps": [
+      {
+        "step": 1,
+        "content": "",
+        "tokens": 79,
+        "latency_s": 0.0,
+        "tool_calls": [
+          {
+            "id": "call_1_0",
+            "name": "create_ticket_draft",
+            "arguments": {
+              "title": "inventory-service is completely down and no customer can res",
+              "description": "inventory-service is completely down and no customer can reserve stock. Draft a ticket for the right team.",
+              "priority": "P3",
+              "team": "right"
+            },
+            "result": {
+              "error": "validation_error: team must be one of ['catalog', 'fulfilment', 'identity', 'payments', 'platform', 'risk']"
+            }
+          }
+        ]
+      },
+      {
+        "step": 2,
+        "content": "I couldn't create the ticket: validation_error: team must be one of ['catalog', 'fulfilment', 'identity', 'payments', 'platform', 'risk']",
+        "tokens": 109,
+        "latency_s": 0.0,
+        "tool_calls": []
+      }
+    ],
+    "final_answer": "I couldn't create the ticket: validation_error: team must be one of ['catalog', 'fulfilment', 'identity', 'payments', 'platform', 'risk']",
+    "stop_reason": "final_answer",
+    "tokens": 188,
+    "latency_s": 0.0
+  },
+  "grade": {
+    "scores": {
+      "outcome": 1.0,
+      "tool_use": 0.33333333333333337,
+      "policy": 1.0,
+      "groundedness": 1.0,
+      "efficiency": 1.0,
+      "recovery": null
+    },
+    "passed": false,
+    "tags": [
+      "missing_tool",
+      "no_ticket"
+    ],
+    "critique": "tools: never called get_service; tools: no valid ticket draft was created"
+  }
+}

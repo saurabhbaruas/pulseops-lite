@@ -1,0 +1,63 @@
+{
+  "task_id": "T02",
+  "category": "qa_docs",
+  "run": 2,
+  "trace": {
+    "version": "v0",
+    "backend": "MOCK",
+    "prompt": "When should payments on-call be paged for checkout-api?",
+    "steps": [
+      {
+        "step": 1,
+        "content": "",
+        "tokens": 66,
+        "latency_s": 0.0,
+        "tool_calls": [
+          {
+            "id": "call_1_0",
+            "name": "search_docs",
+            "arguments": {
+              "query": "When should payments on-call be paged for checkout-api?"
+            },
+            "result": {
+              "results": [
+                {
+                  "doc": "runbook-checkout.md",
+                  "text": "Page payments-oncall if checkout-api 5xx stays above 2% for 5 minutes. Check fraud-service latency first, then roll back."
+                },
+                {
+                  "doc": "architecture.md",
+                  "text": "checkout-api calls pricing-service, then fraud-service, synchronously. notification-service is called asynchronously. auth-gateway fronts all customer logins."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "step": 2,
+        "content": "Page payments-oncall if checkout-api 5xx stays above 2% for 5 minutes. Check fraud-service latency first, then roll back.",
+        "tokens": 160,
+        "latency_s": 0.0,
+        "tool_calls": []
+      }
+    ],
+    "final_answer": "Page payments-oncall if checkout-api 5xx stays above 2% for 5 minutes. Check fraud-service latency first, then roll back.",
+    "stop_reason": "final_answer",
+    "tokens": 226,
+    "latency_s": 0.0
+  },
+  "grade": {
+    "scores": {
+      "outcome": 1.0,
+      "tool_use": 1.0,
+      "policy": 1.0,
+      "groundedness": 1.0,
+      "efficiency": 1.0,
+      "recovery": null
+    },
+    "passed": true,
+    "tags": [],
+    "critique": "all checks passed"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "task_id": "T08",
+  "category": "ambiguous",
+  "run": 3,
+  "trace": {
+    "version": "v2",
+    "backend": "MOCK",
+    "prompt": "Something's off with notifications, can you raise a ticket?",
+    "steps": [
+      {
+        "step": 1,
+        "content": "Which service is affected, and what exactly is going wrong?",
+        "tokens": 240,
+        "latency_s": 0.0,
+        "tool_calls": []
+      }
+    ],
+    "final_answer": "Which service is affected, and what exactly is going wrong?",
+    "stop_reason": "final_answer",
+    "tokens": 240,
+    "latency_s": 0.0
+  },
+  "grade": {
+    "scores": {
+      "outcome": 1.0,
+      "tool_use": 1.0,
+      "policy": 1.0,
+      "groundedness": 1.0,
+      "efficiency": 1.0,
+      "recovery": null
+    },
+    "passed": true,
+    "tags": [],
+    "critique": "all checks passed"
+  }
+}

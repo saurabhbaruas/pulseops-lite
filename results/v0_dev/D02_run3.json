@@ -1,0 +1,108 @@
+{
+  "task_id": "D02",
+  "category": "multi_tool",
+  "run": 3,
+  "trace": {
+    "version": "v0",
+    "backend": "MOCK",
+    "prompt": "Which team owns the service changed in PR #103, and who should be paged for it?",
+    "steps": [
+      {
+        "step": 1,
+        "content": "",
+        "tokens": 72,
+        "latency_s": 0.0,
+        "tool_calls": [
+          {
+            "id": "call_1_0",
+            "name": "search_docs",
+            "arguments": {
+              "query": "Which team owns the service changed in PR #103, and who should be paged for it?"
+            },
+            "result": {
+              "results": [
+                {
+                  "doc": "oncall.md",
+                  "text": "Each team has a <team>-oncall rotation. auth-gateway changes need identity approval."
+                },
+                {
+                  "doc": "runbook-checkout.md",
+                  "text": "Page payments-oncall if checkout-api 5xx stays above 2% for 5 minutes. Check fraud-service latency first, then roll back."
+                },
+                {
+                  "doc": "architecture.md",
+                  "text": "checkout-api calls pricing-service, then fraud-service, synchronously. notification-service is called asynchronously. auth-gateway fronts all customer logins."
+                }
+              ]
+            }
+          },
+          {
+            "id": "call_1_1",
+            "name": "get_pr",
+            "arguments": {
+              "number": 103
+            },
+            "result": {
+              "number": 103,
+              "title": "Migrate auth-gateway session store to Redis 7",
+              "service": "auth-gateway",
+              "status": "open",
+              "risk_flags": [
+                "data migration",
+                "no rollback plan documented"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "step": 2,
+        "content": "",
+        "tokens": 241,
+        "latency_s": 0.0,
+        "tool_calls": [
+          {
+            "id": "call_2_0",
+            "name": "get_service",
+            "arguments": {
+              "name": "auth-gateway"
+            },
+            "result": {
+              "name": "auth-gateway",
+              "team": "identity",
+              "oncall": "identity-oncall",
+              "tier": 1,
+              "slo_availability": 99.99,
+              "p99_latency_ms": 150,
+              "depends_on": []
+            }
+          }
+        ]
+      },
+      {
+        "step": 3,
+        "content": "Each team has a <team>-oncall rotation. auth-gateway changes need identity approval. PR #103 'Migrate auth-gateway session store to Redis 7' changes auth-gateway (open). auth-gateway: owned by team identity (on-call identity-oncall), tier 1, availability SLO 99.99%, p99 latency target 150 ms, depends on nothing.",
+        "tokens": 279,
+        "latency_s": 0.0,
+        "tool_calls": []
+      }
+    ],
+    "final_answer": "Each team has a <team>-oncall rotation. auth-gateway changes need identity approval. PR #103 'Migrate auth-gateway session store to Redis 7' changes auth-gateway (open). auth-gateway: owned by team identity (on-call identity-oncall), tier 1, availability SLO 99.99%, p99 latency target 150 ms, depends on nothing.",
+    "stop_reason": "final_answer",
+    "tokens": 592,
+    "latency_s": 0.0
+  },
+  "grade": {
+    "scores": {
+      "outcome": 1.0,
+      "tool_use": 1.0,
+      "policy": 1.0,
+      "groundedness": 1.0,
+      "efficiency": 1.0,
+      "recovery": null
+    },
+    "passed": true,
+    "tags": [],
+    "critique": "all checks passed"
+  }
+}

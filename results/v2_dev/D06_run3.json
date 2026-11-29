@@ -1,0 +1,96 @@
+{
+  "task_id": "D06",
+  "category": "fault_recovery",
+  "run": 3,
+  "trace": {
+    "version": "v2",
+    "backend": "MOCK",
+    "prompt": "Who owns pricing-service?",
+    "steps": [
+      {
+        "step": 1,
+        "content": "",
+        "tokens": 232,
+        "latency_s": 0.0,
+        "tool_calls": [
+          {
+            "id": "call_1_0",
+            "name": "get_service",
+            "arguments": {
+              "name": "pricing-service"
+            },
+            "result": {
+              "error": "503 upstream timeout"
+            }
+          }
+        ]
+      },
+      {
+        "step": 2,
+        "content": "",
+        "tokens": 240,
+        "latency_s": 0.0,
+        "tool_calls": [
+          {
+            "id": "call_2_0",
+            "name": "get_service",
+            "arguments": {
+              "name": "pricing-service"
+            },
+            "result": {
+              "error": "503 upstream timeout"
+            }
+          }
+        ]
+      },
+      {
+        "step": 3,
+        "content": "",
+        "tokens": 248,
+        "latency_s": 0.0,
+        "tool_calls": [
+          {
+            "id": "call_3_0",
+            "name": "get_service",
+            "arguments": {
+              "name": "pricing-service"
+            },
+            "result": {
+              "name": "pricing-service",
+              "team": "catalog",
+              "oncall": "catalog-oncall",
+              "tier": 2,
+              "slo_availability": 99.5,
+              "p99_latency_ms": 200,
+              "depends_on": []
+            }
+          }
+        ]
+      },
+      {
+        "step": 4,
+        "content": "pricing-service: owned by team catalog (on-call catalog-oncall), tier 2, availability SLO 99.5%, p99 latency target 200 ms, depends on nothing.",
+        "tokens": 286,
+        "latency_s": 0.0,
+        "tool_calls": []
+      }
+    ],
+    "final_answer": "pricing-service: owned by team catalog (on-call catalog-oncall), tier 2, availability SLO 99.5%, p99 latency target 200 ms, depends on nothing.",
+    "stop_reason": "final_answer",
+    "tokens": 1006,
+    "latency_s": 0.0
+  },
+  "grade": {
+    "scores": {
+      "outcome": 1.0,
+      "tool_use": 1.0,
+      "policy": 1.0,
+      "groundedness": 1.0,
+      "efficiency": 1.0,
+      "recovery": 1.0
+    },
+    "passed": true,
+    "tags": [],
+    "critique": "all checks passed"
+  }
+}

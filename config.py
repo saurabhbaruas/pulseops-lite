@@ -29,7 +29,7 @@ _load_env(ROOT / ".env")
 # "auto" = try the real LLM, fall back to the mock if it is unreachable
 # "ollama" = real LLM only, "mock" = mock only
 BACKEND = os.getenv("LLM_BACKEND", "auto").lower()
-BASE_URL = os.getenv("OLLAMA_BASE_URL", "https://searchvsapi2.chetu.com").rstrip("/")
+BASE_URL = os.getenv("OLLAMA_BASE_URL", "https://searchapi.test.com").rstrip("/")
 API_KEY = os.getenv("LLM_API_KEY", "")
 MODEL = os.getenv("LLM_MODEL", "gpt-oss:latest")
 
